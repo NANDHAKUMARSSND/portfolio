@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nandhakumar S - Portfolio</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f1f1f1;
+  line-height: 1.6;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+}
+
+nav .logo {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #00e0ff;
+}
+nav ul {
+  max-width: 900px;       
+  margin: auto;           
+  padding: 0;
+}
+nav ul li {
+  margin: 0 15px;   
+}
+nav ul li a {
+  font-size: 16px;   
+}
+nav {
+  display: flex;
+  justify-content: center;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 60px;
+}
+
+nav .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav .nav-links a:hover {
+  color: #00e0ff;
+}
+
+
+.hamburger {
+  display: none;
+  font-size: 1.7em;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  nav .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 20px;
+    top: 68px;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 10px;
+    width: 160px;
+  }
+  nav .nav-links.active {
+    display: flex;
+  }
+  .hamburger {
+    display: block;
+  }
+}
+
+
+.header-row {
+  max-width: 1100px;
+  margin: auto;
+  padding: 120px 20px 70px;
+  display: flex;
+  align-items: center;
+   justify-content: center; 
+  gap: 50px;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.header-text h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+
+@media (max-width: 768px) {
+  .header-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .header-text {
+    text-align: center;
+  }
+}
+
+.profile-img {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #00e0ff;
+  box-shadow: 0 0 25px rgba(0,224,255,0.6);
+  transition: 0.4s;
+}
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 5px;
+}
+
+header p {
+  opacity: 0.9;
+  margin: 6px 0;
+}
+
+header a {
+  color: #00e0ff;
+  text-decoration: none;
+}
+
+
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 40px;
+  position: relative;
+}
+h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: #00e0ff;
+  display: block;
+  margin: 10px auto 0;
+}
+
+
+.card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+.skill {
+  text-align: center;
+  padding: 20px;
+  font-weight: bold;
+}
+
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.project img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+
+.timeline {
+  border-left: 3px solid #00e0ff;
+  margin-left: 10px;
+  padding-left: 25px;
+}
+.timeline-item {
+  margin-bottom: 30px;
+  padding-left: 10px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: #00e0ff;
+  border-radius: 50%;
+  position: absolute;
+  left: -32px;
+  top: 3px;
+}
+
+
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: linear-gradient(45deg, #00e0ff, #00b4db);
+  padding: 10px 25px;
+  border-radius: 22px;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(0,224,255,0.6);
+}
+
+.contact-icons {
+  text-align: center;
+}
+.contact-icons a {
+  font-size: 2em;
+  margin: 0 15px;
+  color: white;
+  transition: 0.3s;
+}
+.contact-icons a:hover {
+  color: #00e0ff;
+}
+
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.5);
+  margin-top: 30px;
+}
+  </style>
+</head>
+
+<body>
+
+
+<nav>
+  
+
+  <i class="fa-solid fa-bars hamburger" onclick="toggleMenu()"></i>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<header>
+  <div class="header-row">
+    <img src="photo.jpeg" class="profile-img" alt="Profile Photo">
+
+    <div class="header-text">
+      <h1>Nandhakumar S</h1>
+      <p>Computer Science Engineering Student | Aspiring Developer</p>
+      <p><a href="mailto:ssndnandha03@gmail.com">ssndnandha03@gmail.com</a> | +91 63694 26920</p>
+      <p>
+        <a href="https://linkedin.com/in/ssndnandha" target="_blank">LinkedIn</a> |
+        <a href="https://hackerrank.com/profile/ssndnandha031" target="_blank">HackerRank</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+
+<section id="skills">
+  <h2>Skills Summary</h2>
+  <div class="skills-grid">
+    <div class="card skill"><i class="fa-brands fa-java"></i> Java</div>
+    <div class="card skill"><i class="fa-solid fa-database"></i> MySQL</div>
+    <div class="card skill"><i class="fa-brands fa-html5"></i> HTML</div>
+    <div class="card skill"><i class="fa-brands fa-js"></i> JavaScript</div>
+    <div class="card skill"><i class="fa-solid fa-laptop-code"></i> Responsive Design</div>
+  </div>
+</section>
+
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+
+    <div class="card project">
+      <img src="PASS.png" alt="Password Generator Screenshot">
+      <h3>Password Generator (Java)</h3>
+      <p>Developed a secure random password generator using Java. Strengthened logical thinking and problem-solving skills.</p>
+      <a href="#" class="btn">View on GitHub</a>
+    </div>
+
+    <div class="card project">
+      <img src="NOCODE.jpeg" alt="Web Page Screenshot">
+      <h3>Responsive Web Pages</h3>
+      <p>Built multiple responsive pages during internship at Gari Tech using no-code tools with focus on layout & UI.</p>
+      <a href="#" class="btn">View Demo</a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="experience">
+  <h2>Experience Timeline</h2>
+  <div class="timeline">
+
+    <div class="timeline-item card">
+      <h3>Software Intern – Genz Educate Wing</h3>
+      <p>2 Months | Applied Java and MySQL in real-time development. Worked on debugging, testing, and implementation.</p>
+    </div>
+
+    <div class="timeline-item card">
+      <h3>Web Intern – Gari Tech, Chennai</h3>
+      <p>15 Days | Created responsive webpages using no-code tools, focusing on design consistency and user experience.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <div class="card">
+    <ul>
+      <li>NPTEL – Introduction to Machine Learning (2025)</li>
+      <li>Infosys Springboard – Front End Web Developer (2025)</li>
+      <li>Tek Pyramid – Web Development Internship</li>
+    </ul>
+    <a class="btn" href="nandha_resume model.pdf" download>Download Resume</a>
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-icons">
+    <a href="mailto:ssndnandha03@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://linkedin.com/in/ssndnandha" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://hackerrank.com/profile/ssndnandha031" target="_blank"><i class="fa-brands fa-hackerrank"></i></a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Nandhakumar S | Portfolio Website
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
